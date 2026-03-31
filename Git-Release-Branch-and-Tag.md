@@ -46,7 +46,12 @@ git push origin v1.0.1
  * Set Release title to: v1.0.1 — plain library JAR fix
  * Paste the release notes below into the body
  * Click Publish release
-</pre></td>
+</pre>
+<a href="https://github.com/Yash-777/api-request-logging/releases/new">Relase: https://github.com/Yash-777/api-request-logging/releases/new</a>
+<img width="358" height="438" alt="image" src="https://github.com/user-attachments/assets/39b717be-5f53-4c54-953c-e280ef8ac859" />
+<br/>
+<a href="https://github.com/Yash-777/api-request-logging/releases/tag/v1.0.1">Published: https://github.com/Yash-777/api-request-logging/releases/tag/v1.0.1</a>
+</td>
 </tr>
 <tr>
 <td colspan="2">
@@ -99,4 +104,45 @@ Object | Name | Reason
 **Tag** | `v1.0.1` | Prefixed with v — this is the immutable snapshot used in release URLs and Maven coordinates
 
 GitHub Releases associates a release with a tag (`v1.0.1`) and a target branch (`1.0.1`) separately — that's exactly what step 2 and 3 of the UI let you set independently.
+
+Form Local - Sourcetree git terminal
+
+```git
+
+srika@DESKTOP-AQ6ANC1 MINGW64 /c/Yashwanth/WorkSetup/API_Request_Logging (main)
+$ git pull origin main
+From https://github.com/Yash-777/api-request-logging
+ * branch            main       -> FETCH_HEAD
+Already up to date.
+
+srika@DESKTOP-AQ6ANC1 MINGW64 /c/Yashwanth/WorkSetup/API_Request_Logging (main)
+$ git checkout -b 1.0.1
+Switched to a new branch '1.0.1'
+
+srika@DESKTOP-AQ6ANC1 MINGW64 /c/Yashwanth/WorkSetup/API_Request_Logging (1.0.1)
+$ git push origin 1.0.1
+Total 0 (delta 0), reused 0 (delta 0), pack-reused 0
+remote:
+remote: Create a pull request for '1.0.1' on GitHub by visiting:
+remote:      https://github.com/Yash-777/api-request-logging/pull/new/1.0.1
+remote:
+To https://github.com/Yash-777/api-request-logging.git
+ * [new branch]      1.0.1 -> 1.0.1
+
+srika@DESKTOP-AQ6ANC1 MINGW64 /c/Yashwanth/WorkSetup/API_Request_Logging (1.0.1)
+$ git tag -a v1.0.1 -m "v1.0.1 — fix fat JAR packaging"
+
+srika@DESKTOP-AQ6ANC1 MINGW64 /c/Yashwanth/WorkSetup/API_Request_Logging (1.0.1)
+$ git push origin v1.0.1
+Enumerating objects: 1, done.
+Counting objects: 100% (1/1), done.
+Writing objects: 100% (1/1), 188 bytes | 188.00 KiB/s, done.
+Total 1 (delta 0), reused 0 (delta 0), pack-reused 0
+To https://github.com/Yash-777/api-request-logging.git
+ * [new tag]         v1.0.1 -> v1.0.1
+```
+
+
+
+
 
