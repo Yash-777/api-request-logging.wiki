@@ -1,3 +1,24 @@
+
+[spring_filter_order_deep_dive.html](https://github.com/user-attachments/files/26373204/spring_filter_order_deep_dive.html)
+
+---
+
+Far Jar Issue:
+
+```
+java.lang.IllegalStateException: Unable to read meta-data for class com.github.yash777.apirequestlogging.autoconfigure.ApiRequestLoggingAutoConfiguration
+	at org.springframework.boot.autoconfigure.AutoConfigurationSorter$AutoConfigurationClass.getAnnotationMetadata(AutoConfigurationSorter.java:237) ~[spring-boot-autoconfigure-2.7.18.jar:2.7.18]
+
+Caused by: java.io.FileNotFoundException: class path resource [com/github/yash777/apirequestlogging/autoconfigure/ApiRequestLoggingAutoConfiguration.class] cannot be opened because it does not exist
+```
+
+| Fat JAR (what was published) | Fat JAR (vs) Plain library JAR |
+| :-- | :-- |
+| <img width="425" height="524" alt="image" src="https://github.com/user-attachments/assets/fa7bca20-ccc1-4c1f-bdb7-f887743d2d76" /> | <img width="1063" height="736" alt="image" src="https://github.com/user-attachments/assets/5f4780d7-c8b6-4e1a-82a6-9211e2baca72" /> |
+
+
+-----
+
 You can dowlod form any of these Central Repositories like , 
 
  * Sonatype nexus Central [**Repository**](https://central.sonatype.com/search?q=io.github.Yash-777), [SeleniumWebDrivers](https://central.sonatype.com/artifact/io.github.Yash-777/SeleniumWebDrivers), [api-request-logging-spring-boot-starter](https://central.sonatype.com/artifact/io.github.yash-777/api-request-logging-spring-boot-starter)
