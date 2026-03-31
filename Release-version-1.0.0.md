@@ -1,5 +1,5 @@
 
-[spring_filter_order_deep_dive.html](https://github.com/user-attachments/files/26373204/spring_filter_order_deep_dive.html)
+
 
 ---
 
@@ -14,8 +14,31 @@ Caused by: java.io.FileNotFoundException: class path resource [com/github/yash77
 
 | Fat JAR (what was published) | Fat JAR (vs) Plain library JAR |
 | :-- | :-- |
-| <img width="425" height="524" alt="image" src="https://github.com/user-attachments/assets/fa7bca20-ccc1-4c1f-bdb7-f887743d2d76" /> | <img width="1063" height="736" alt="image" src="https://github.com/user-attachments/assets/5f4780d7-c8b6-4e1a-82a6-9211e2baca72" /> |
+| Your JAR was packaged as a Spring Boot executable fat JAR <kbd>(BOOT-INF/classes/...)</kbd> instead of a plain library JAR <kbd>(com/... at the root)</kbd> <br/><br/><br/> <img width="425" height="524" alt="image" src="https://github.com/user-attachments/assets/fa7bca20-ccc1-4c1f-bdb7-f887743d2d76" /> | <img width="1063" height="736" alt="image" src="https://github.com/user-attachments/assets/5f4780d7-c8b6-4e1a-82a6-9211e2baca72" /> |
 
+Spring Boot's auto-configuration scanner looks for classes at the root of the JAR — it cannot find them inside `BOOT-INF/classes/`.The root cause is one thing: spring-boot-maven-plugin's repackage goal ran and converted your plain library JAR into an executable fat JAR. The fix is a single pom.xml change.
+
+The one-line fix in `pom.xml`
+
+Add `<skip>true</skip>` to the spring-boot-maven-plugin configuration:
+```xml
+<plugin>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-maven-plugin</artifactId>
+    <configuration>
+        <skip>true</skip>   <!-- ← ADD THIS — prevents repackage into fat JAR -->
+
+        <!-- keep your existing jvmArguments for mvn spring-boot:run -->
+        <mainClass>
+            com.github.yash777.apirequestlogging.demo.DemoApplication
+        </mainClass>
+        <jvmArguments>
+            -Dserver.servlet.context-path=/api-request-logging-demo
+            ...
+        </jvmArguments>
+    </configuration>
+</plugin>
+```
 
 -----
 
@@ -27,6 +50,12 @@ You can dowlod form any of these Central Repositories like ,
    * [Repository](https://repo1.maven.org/maven2/io/github/yash-777/api-request-logging-spring-boot-starter/), [pom](https://mvnrepository.com/artifact/io.github.Yash-777/SeleniumWebDrivers/1.0.0)
 
 ------
+
+[spring_filter_order_deep_dive.html](https://github.com/user-attachments/files/26373204/spring_filter_order_deep_dive.html)
+[settings.xml](https://github.com/user-attachments/files/26374190/settings.xml)
+[Maven-Central-Publishing-Guide.docx](https://github.com/user-attachments/files/26374268/Maven-Central-Publishing-Guide.docx)
+
+-----
 
 Downloading from Central Repositories
 
