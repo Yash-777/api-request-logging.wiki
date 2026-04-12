@@ -1,4 +1,68 @@
 
+```curl
+BASE=http://localhost:8080
+
+# ── Forward: ControllerA → ControllerB ───────────────────────────────────
+
+# Basic forward — client gets ControllerB's response at ControllerA's URL
+curl -s "$BASE/demo/forward/a" | python -m json.tool
+
+# With request ID for log correlation
+curl -s "$BASE/demo/forward/a" -H "X-Request-ID: fwd-test-001" | python -m json.tool
+
+# Verbose — see that URL stays /demo/forward/a and response comes from ControllerB
+curl -v "$BASE/demo/forward/a"
+
+# ── Expected response from /demo/forward/a ─────────────────────────────────
+# {
+#   "handledBy":     "ControllerB",
+#   "dispatchType":  "FORWARD",
+#   "currentUri":    "/demo/forward/b",
+#   "forwardedFrom": "ControllerA",
+#   "originalUri":   "/demo/forward/a",
+#   "fwdRequestUri": "/demo/forward/a",
+#   ...
+# }
+# ── Expected console log ───────────────────────────────────────────────────
+# [SpringOncePerRequestFilter] ▶ dispatch=REQUEST uri=/demo/forward/a  ← once only
+# [ServletOncePerRequestFilter] ▶ dispatch=REQUEST  uri=/demo/forward/a
+# [ControllerA] Received REQUEST dispatch — forwarding to /demo/forward/b
+# [ServletOncePerRequestFilter] ▶ dispatch=FORWARD  uri=/demo/forward/a ← AGAIN
+# [ControllerB] Handling FORWARD dispatch
+# [ServletOncePerRequestFilter] ◀ dispatch=FORWARD  DONE               ← AGAIN
+# [SpringOncePerRequestFilter] ◀ dispatch=REQUEST DONE                 ← once only
+
+# ── Direct call to ControllerB (no forward — REQUEST dispatch) ────────────
+curl -s "$BASE/demo/forward/b"
+# dispatchType will be "REQUEST" not "FORWARD"
+# forwardedFrom will be null (attribute not set by ControllerA)
+
+# ── Include: DashboardController includes WidgetController ────────────────
+
+# Dashboard composes its own content + included widget
+curl -s "$BASE/demo/include/dashboard"
+
+# ── Expected raw response ──────────────────────────────────────────────────
+# {"dashboard":{"title":"Demo Dashboard","dispatchType":"REQUEST",
+#   "widget":{"type":"widget","dispatchType":"INCLUDE","generatedAt":"...","data":{"metric":"requests","value":42}},
+#   "status":"composed"}}
+
+# Direct widget call (REQUEST dispatch — no include)
+curl -s "$BASE/demo/include/widget"
+# {"type":"widget","dispatchType":"REQUEST","generatedAt":"...","data":{"metric":"requests","value":42}}
+
+# ── Expected console log for dashboard ────────────────────────────────────
+# [SpringOncePerRequestFilter] ▶ dispatch=REQUEST uri=/demo/include/dashboard  ← once
+# [ServletOncePerRequestFilter] ▶ dispatch=REQUEST  uri=/demo/include/dashboard
+# [DashboardController] REQUEST dispatch — building dashboard
+# [ServletOncePerRequestFilter] ▶ dispatch=INCLUDE  uri=/demo/include/dashboard ← AGAIN
+# [WidgetController] dispatch=INCLUDE
+# [ServletOncePerRequestFilter] ◀ dispatch=INCLUDE  DONE                       ← AGAIN
+# [DashboardController] Finished
+# [SpringOncePerRequestFilter] ◀ dispatch=REQUEST DONE                         ← once
+```
+
+
 ----
 
 ```properties
