@@ -281,7 +281,7 @@ For every HTTP request (that is not excluded) you will see a block like this in 
 ── INCOMING
    requestId:            my-trace-001
    threadName:           http-nio-8080-exec-2
-   url:                  /api/orders
+   url: /api/orders ➤ ContextPath[] — ServletPath[/api/orders]
    httpMethod:           POST
    timestamp:            25/3/2026, 10:32:15 am
    headers:              {"content-type":"application/json","x-request-id":"my-trace-001","host":"localhost:8080"}
@@ -687,7 +687,7 @@ Expected console output:
 ── INCOMING
    requestId: my-trace-001
    threadName: http-nio-8080-exec-2
-   url: /api/orders
+   url: /api/orders ➤ ContextPath[] — ServletPath[/api/orders]
    httpMethod: POST
    timestamp: 26/3/2026, 11:47:18 am
    headers: {"content-type":"application/json","x-request-id":"my-trace-001","host":"localhost:8080"}
