@@ -142,7 +142,14 @@ To https://github.com/Yash-777/api-request-logging.git
  * [new tag]         v1.0.1 -> v1.0.1
 ```
 
+-----
 
+> https://github.com/Yash-777/api-request-logging/releases/tag/v1.1.0
+
+```
+v1.1.0 — AOP controller capture, RestTemplate auto-logging, SLF4J, secret masking,
+         multipart skip, error indicators, demo filter dispatch showcase
+```
 
 
 
