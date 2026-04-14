@@ -1,17 +1,15 @@
 
 ```curl
-BASE=http://localhost:8080
-
 # ── Forward: ControllerA → ControllerB ───────────────────────────────────
 
 # Basic forward — client gets ControllerB's response at ControllerA's URL
-curl -s "$BASE/demo/forward/a" | python -m json.tool
+curl -s "http://localhost:8080/demo/forward/a" | python -m json.tool
 
 # With request ID for log correlation
-curl -s "$BASE/demo/forward/a" -H "X-Request-ID: fwd-test-001" | python -m json.tool
+curl -s "http://localhost:8080/demo/forward/a" -H "X-Request-ID: fwd-test-001" | python -m json.tool
 
 # Verbose — see that URL stays /demo/forward/a and response comes from ControllerB
-curl -v "$BASE/demo/forward/a"
+curl -v "http://localhost:8080/demo/forward/a"
 
 # ── Expected response from /demo/forward/a ─────────────────────────────────
 # {
@@ -33,14 +31,14 @@ curl -v "$BASE/demo/forward/a"
 # [SpringOncePerRequestFilter] ◀ dispatch=REQUEST DONE                 ← once only
 
 # ── Direct call to ControllerB (no forward — REQUEST dispatch) ────────────
-curl -s "$BASE/demo/forward/b"
+curl -s "http://localhost:8080/demo/forward/b"
 # dispatchType will be "REQUEST" not "FORWARD"
 # forwardedFrom will be null (attribute not set by ControllerA)
 
 # ── Include: DashboardController includes WidgetController ────────────────
 
 # Dashboard composes its own content + included widget
-curl -s "$BASE/demo/include/dashboard"
+curl -s "http://localhost:8080/demo/include/dashboard"
 
 # ── Expected raw response ──────────────────────────────────────────────────
 # {"dashboard":{"title":"Demo Dashboard","dispatchType":"REQUEST",
@@ -48,7 +46,7 @@ curl -s "$BASE/demo/include/dashboard"
 #   "status":"composed"}}
 
 # Direct widget call (REQUEST dispatch — no include)
-curl -s "$BASE/demo/include/widget"
+curl -s "http://localhost:8080/demo/include/widget"
 # {"type":"widget","dispatchType":"REQUEST","generatedAt":"...","data":{"metric":"requests","value":42}}
 
 # ── Expected console log for dashboard ────────────────────────────────────
