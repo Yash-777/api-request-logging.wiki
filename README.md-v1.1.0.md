@@ -43,7 +43,6 @@
 <li><a href="https://claude.ai/chat/366458c1-f8b5-478e-b691-ceb3227e7bd2#filter-execution-order">Filter Execution Order</a></li>
 <li><a href="https://claude.ai/chat/366458c1-f8b5-478e-b691-ceb3227e7bd2#stopwatch-version-compatibility">StopWatch Version Compatibility</a></li>
 <li><a href="https://claude.ai/chat/366458c1-f8b5-478e-b691-ceb3227e7bd2#running-the-demo-application">Running the Demo Application</a></li>
-<li><a href="https://claude.ai/chat/366458c1-f8b5-478e-b691-ceb3227e7bd2#building-and-publishing">Building and Publishing</a></li>
 <li><a href="https://claude.ai/chat/366458c1-f8b5-478e-b691-ceb3227e7bd2#architecture-overview">Architecture Overview</a></li>
 </ul>
 <hr>
@@ -710,48 +709,6 @@ Expected console output:
 ```
 
 ---
-
-## Building and Publishing
-
-```bash
-# Build and run all tests
-mvn clean verify
-
-# Install to local Maven repo (~/.m2)
-mvn clean install
-
-# Generate sources + Javadoc JARs
-mvn clean package
-
-# Deploy to Maven Central (requires GPG key + Sonatype credentials in settings.xml)
-# Always create the branch and tag AFTER a confirmed successful deploy
-mvn clean deploy -P release
-```
-
-### Release workflow
-
-```bash
-# 1. Deploy to Maven Central first — tag only after confirmed publish
-mvn clean deploy -P release
-
-# 2. Create the release branch from this exact commit
-git checkout -b 1.1.0
-git push origin 1.1.0
-
-# 3. Create and push the annotated tag
-git tag -a v1.1.0 -m "v1.1.0 — AOP controller capture, RestTemplate auto-logging, SLF4J, secret masking"
-git push origin v1.1.0
-
-# 4. GitHub UI: Releases → Draft a new release
-#    Tag: v1.1.0  |  Target: branch 1.1.0
-```
-
-**Why deploy before tagging?** So the tag always points to the exact commit that is live on Maven Central. If the deploy fails, the tag would reference undeployed code.
-
-| Object | Name | Reason |
-|--------|------|--------|
-| Branch | `1.1.0` | Bare version number — the line of code for that release |
-| Tag | `v1.1.0` | `v`-prefixed — the immutable snapshot used in Maven coordinates and release URLs |
 
 ### Using from another project
 
