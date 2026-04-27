@@ -382,3 +382,54 @@ org.springframework.beans.factory.UnsatisfiedDependencyException
 - [Spring AOP CGLIB Proxying](https://docs.spring.io/spring-framework/docs/5.2.9.RELEASE/spring-framework-reference/core.html#aop-proxying)
 - [ClassLoader LinkageError](https://docs.oracle.com/javase/8/docs/api/java/lang/LinkageError.html)
 - [CGLIB Documentation](https://cglib.sourceforge.net/)
+
+---
+
+## GitHub Open-Source References (How to Find Similar Cases)
+
+Because GitHub code search is often limited for anonymous users, the most reliable way is to use direct search links while signed in.
+
+### A) Code search links (find projects using `spring.devtools.restart.exclude`)
+
+- https://github.com/search?q=spring.devtools.restart.exclude&type=code
+- https://github.com/search?q=spring.devtools.restart.exclude%3D&type=code
+- https://github.com/search?q=%22spring.devtools.restart.exclude%22+%22application-dev.properties%22&type=code
+- https://github.com/search?q=%22spring.devtools.restart.exclude%22+%22application.properties%22&type=code
+
+### B) Issue search links (find `UnsatisfiedDependencyException` + DevTools restart cases)
+
+- https://github.com/search?q=%22UnsatisfiedDependencyException%22+devtools+restart&type=issues
+- https://github.com/search?q=%22LinkageError%22+%22EnhancerBySpringCGLIB%22+devtools&type=issues
+- https://github.com/search?q=%22Could+not+generate+CGLIB+subclass%22+devtools&type=issues
+- https://github.com/search?q=%22duplicate+class+definition%22+spring+devtools&type=issues
+
+### C) Focused search inside Spring repositories
+
+- https://github.com/spring-projects/spring-boot/issues?q=devtools+restart+classloader
+- https://github.com/spring-projects/spring-framework/issues?q=CGLIB+proxy+LinkageError
+
+### D) Practical query format to use in GitHub search box
+
+```text
+"spring.devtools.restart.exclude" "UnsatisfiedDependencyException" language:Properties
+```
+
+```text
+"EnhancerBySpringCGLIB" devtools restart exclude
+```
+
+```text
+"api-request-logging-spring-boot-starter" devtools restart
+```
+
+### E) What to verify in each reference project
+
+When you open a candidate repository, confirm these points:
+1. It has `spring-boot-devtools` in `pom.xml`.
+2. It sets `spring.devtools.restart.exclude=...` in `application*.properties`.
+3. The issue/PR description mentions startup failure, CGLIB, or classloader duplicate definition.
+4. The fix is either restart exclusion, disabling restart, or library upgrade.
+
+This gives you dependable, real-world comparables for your exact error pattern.
+
+
